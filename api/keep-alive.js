@@ -9,12 +9,16 @@ export default async function handler(_req, res) {
     });
   }
 
+  res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate');
+
   try {
     const response = await fetch(`${supabaseUrl}/rest/v1/households?select=id&limit=1`, {
       method: 'GET',
+      cache: 'no-store',
       headers: {
         apikey: supabaseAnonKey,
         Authorization: `Bearer ${supabaseAnonKey}`,
+        Prefer: 'count=exact',
       },
     });
 
